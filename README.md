@@ -1,25 +1,25 @@
 # RecoveryAI — Revenue Recovery Intelligence Platform
 
-\<p align="center">
-&#x20; \<strong>Turn Failed Payments Into Recovered Revenue.\</strong>
-&#x20; \<br />
-&#x20; An AI-powered payment recovery platform that predicts recovery probability, prioritizes failed transactions, and helps merchants make smarter recovery decisions.
-\</p>
+<p align="center">
+  <strong>Turn Failed Payments Into Recovered Revenue.</strong>
+  <br />
+  An AI-powered payment recovery platform that predicts recovery probability, prioritizes failed transactions, and helps merchants make smarter recovery decisions.
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Python-3.11%2B-blue?logo=python](https://img.shields.io/badge/Python-3.11%2B-blue?logo=python)" alt="Python" />
-&#x20; \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)" alt="FastAPI" />
-&#x20; \<img src="[https://img.shields.io/badge/React-18-61DAFB?logo=react](https://img.shields.io/badge/React-18-61DAFB?logo=react)" alt="React" />
-&#x20; \<img src="[https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql](https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql)" alt="PostgreSQL" />
-&#x20; \<img src="[https://img.shields.io/badge/AI-Powered-purple](https://img.shields.io/badge/AI-Powered-purple)" alt="AI Powered" />
-&#x20; \<img src="[https://img.shields.io/badge/License-MIT-green](https://img.shields.io/badge/License-MIT-green)" alt="License" />
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11%2B-blue?logo=python" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react" alt="React" />
+  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/AI-Powered-purple" alt="AI Powered" />
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="License" />
+</p>
 
-\<p align="center">
-&#x20; \<a href="[https://pankaj425.github.io/recovery-ai/](https://pankaj425.github.io/recovery-ai/)">Live Demo\</a> •
-&#x20; \<a href="[https://github.com/pankaj425/recovery-ai](https://github.com/pankaj425/recovery-ai)">GitHub Repository\</a> •
-&#x20; \<a href="docs/demo.md">Demo Walkthrough\</a>
-\</p>
+<p align="center">
+  <a href="https://pankaj425.github.io/recovery-ai/">Live Demo</a> •
+  <a href="https://github.com/pankaj425/recovery-ai">GitHub Repository</a> •
+  <a href="docs/demo.md">Demo Walkthrough</a>
+</p>
 
 ---
 
@@ -35,15 +35,25 @@ The platform processes payment-failure events, identifies their root causes, est
 
 **Key objective:** Help merchants focus on the payment failures with the highest potential for successful revenue recovery.
 
+---
+
 ## Application Screenshots
 
 ### 1. RecoveryAI Dashboard
 
+The dashboard provides an overview of revenue at risk, recovery opportunities, payment failures, analytics, and recovery performance.
 
+<p align="center">
+  <img src="./recover-ai.png" alt="RecoveryAI Dashboard" width="100%" />
+</p>
 
 ### 2. RecoveryAI Sign In
 
+The authentication interface allows merchants to securely access the RecoveryAI platform.
 
+<p align="center">
+  <img src="./recover-ai_sign-in.png" alt="RecoveryAI Sign In Page" width="100%" />
+</p>
 
 ---
 
@@ -144,21 +154,21 @@ The offline provider allows the application to demonstrate assistant functionali
 
 ## Technology Stack
 
-| Layer            | Technologies                    |
-| ---------------- | ------------------------------- |
-| Frontend         | React 18, Vite, Tailwind CSS    |
-| Charts           | Recharts                        |
-| Backend          | Python, FastAPI                 |
-| API Validation   | Pydantic v2                     |
-| ORM              | SQLAlchemy 2                    |
-| Database         | SQLite, PostgreSQL              |
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, Vite, Tailwind CSS |
+| Charts | Recharts |
+| Backend | Python, FastAPI |
+| API Validation | Pydantic v2 |
+| ORM | SQLAlchemy 2 |
+| Database | SQLite, PostgreSQL |
 | Machine Learning | Pure-Python Logistic Regression |
-| AI Integration   | OpenAI, Groq, Mock Provider     |
-| Authentication   | JWT                             |
-| Security         | HMAC-SHA256                     |
-| Deployment       | GitHub Pages, Render            |
-| Containerization | Docker, Docker Compose          |
-| Version Control  | Git, GitHub                     |
+| AI Integration | OpenAI, Groq, Mock Provider |
+| Authentication | JWT |
+| Security | HMAC-SHA256 |
+| Deployment | GitHub Pages, Render |
+| Containerization | Docker, Docker Compose |
+| Version Control | Git, GitHub |
 
 ---
 
@@ -375,10 +385,10 @@ Frontend:
 
 Use the seeded demo credentials:
 
-| Field    | Value                                                |
-| -------- | ---------------------------------------------------- |
-| Email    | [merchant@recovery.ai](mailto\:merchant@recovery.ai) |
-| Password | demo1234                                             |
+| Field | Value |
+|---|---|
+| Email | merchant@recovery.ai |
+| Password | demo1234 |
 
 ---
 
@@ -394,10 +404,10 @@ docker compose up --build
 
 Application endpoints:
 
-| Service           | URL                          |
-| ----------------- | ---------------------------- |
-| Frontend          | `http://localhost:8080`      |
-| Backend API       | `http://localhost:8000`      |
+| Service | URL |
+|---|---|
+| Frontend | `http://localhost:8080` |
+| Backend API | `http://localhost:8000` |
 | API Documentation | `http://localhost:8000/docs` |
 
 Seed the database:
@@ -412,16 +422,16 @@ docker compose exec api python scripts/seed_database.py
 
 The backend provides API functionality for:
 
-| Feature        | Description                                  |
-| -------------- | -------------------------------------------- |
+| Feature | Description |
+|---|---|
 | Authentication | Merchant authentication and JWT-based access |
-| Webhooks       | Payment failure event ingestion              |
-| Customers      | Customer information and history             |
-| Transactions   | Payment and failure information              |
-| Recovery       | Recovery opportunities and prioritization    |
-| Analytics      | Revenue and recovery metrics                 |
-| AI Assistant   | Tool-based natural-language interaction      |
-| Health         | Backend health monitoring                    |
+| Webhooks | Payment failure event ingestion |
+| Customers | Customer information and history |
+| Transactions | Payment and failure information |
+| Recovery | Recovery opportunities and prioritization |
+| Analytics | Revenue and recovery metrics |
+| AI Assistant | Tool-based natural-language interaction |
+| Health | Backend health monitoring |
 
 The interactive Swagger documentation provides the actual available endpoints and request schemas:
 
@@ -559,16 +569,16 @@ Free-tier services may sleep when idle, so the first request can take additional
 
 A suggested five-minute demonstration:
 
-| Step | Demonstration                                       |
-| ---- | --------------------------------------------------- |
-| 1    | Login and explore the dashboard                     |
-| 2    | Review revenue at risk and recoverable value        |
-| 3    | Open the highest-priority recovery opportunity      |
-| 4    | Examine the recovery score breakdown                |
-| 5    | Approve and execute a simulated recovery action     |
-| 6    | Simulate new payment failures through webhooks      |
-| 7    | Ask the AI assistant questions about revenue        |
-| 8    | Compare baseline and AI-assisted recovery analytics |
+| Step | Demonstration |
+|---|---|
+| 1 | Login and explore the dashboard |
+| 2 | Review revenue at risk and recoverable value |
+| 3 | Open the highest-priority recovery opportunity |
+| 4 | Examine the recovery score breakdown |
+| 5 | Approve and execute a simulated recovery action |
+| 6 | Simulate new payment failures through webhooks |
+| 7 | Ask the AI assistant questions about revenue |
+| 8 | Compare baseline and AI-assisted recovery analytics |
 
 Detailed walkthrough: [docs/demo.md](docs/demo.md)
 
@@ -615,7 +625,10 @@ B.Tech Computer Science and Engineering
 
 Galgotias University
 
-\<p>   \<a href="[https://github.com/pankaj425](https://github.com/pankaj425)">GitHub\</a> •   \<a href="[https://www.linkedin.com/in/pankaj-maddheshiya/](https://www.linkedin.com/in/pankaj-maddheshiya/)">LinkedIn\</a> \</p>
+<p>
+  <a href="https://github.com/pankaj425">GitHub</a> •
+  <a href="https://www.linkedin.com/in/pankaj-maddheshiya/">LinkedIn</a>
+</p>
 
 ---
 
@@ -625,6 +638,6 @@ Built as an AI-powered revenue recovery intelligence project to explore the inte
 
 ---
 
-\<p align="center">
-&#x20; \<strong>RecoveryAI — Recover More. Decide Smarter.\</strong>
-\</p>
+<p align="center">
+  <strong>RecoveryAI — Recover More. Decide Smarter.</strong>
+</p>
