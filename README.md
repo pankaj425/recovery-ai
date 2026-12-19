@@ -1,146 +1,627 @@
 # RecoveryAI — Revenue Recovery Intelligence Platform
 
-Turn failed payments into recovered revenue. RecoveryAI ingests payment-failure
-webhooks, classifies the root cause, predicts recovery probability with an
-interpretable ML model, ranks every failure by expected recovery value, and gives
-merchants an explainable action queue plus a tool-calling AI assistant.
+<p align="center">
+  <strong>Turn Failed Payments Into Recovered Revenue.</strong>
+  <br />
+  An AI-powered payment recovery platform that predicts recovery probability, prioritizes failed transactions, and helps merchants make smarter recovery decisions.
+</p>
 
-**The headline:** rule-based dunning recovers ~18% of at-risk revenue.
-RecoveryAI recovers **~53%** on the same book — verified live against the seeded
-database (`scripts/run_demo.py`).
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11%2B-blue?logo=python" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/React-18-61DAFB?logo=react" alt="React" />
+  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?logo=postgresql" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/AI-Powered-purple" alt="AI Powered" />
+  <img src="https://img.shields.io/badge/License-MIT-green" alt="License" />
+</p>
 
-## Stack
+<p align="center">
+  <a href="https://pankaj425.github.io/recovery-ai/">Live Demo</a> •
+  <a href="https://github.com/pankaj425/recovery-ai">GitHub Repository</a> •
+  <a href="docs/demo.md">Demo Walkthrough</a>
+</p>
 
-| Layer     | Tech |
-|-----------|------|
-| Backend   | FastAPI + SQLAlchemy 2 + Pydantic v2, JWT auth |
-| Database  | SQLite (zero-config dev) or PostgreSQL via `DATABASE_URL` |
-| ML        | Pure-Python logistic regression (no numpy/sklearn), deterministic seed |
-| AI agent  | Tool-calling orchestrator — OpenAI / Groq / offline Mock provider |
-| Frontend  | React 18 + Vite + Tailwind CSS + Recharts |
-| Ops       | Docker Compose (Postgres + API + nginx frontend) |
+---
 
-## Quick start (local, no Docker)
+## Overview
 
-```bash
-# 1. Backend
-cd backend
-python -m venv .venv && .venv\Scripts\activate        # Windows; source .venv/bin/activate on unix
-pip install -r requirements.txt
-copy .env.example .env                                # defaults work out of the box
+RecoveryAI is an AI-powered revenue recovery intelligence platform designed to help merchants recover revenue lost due to failed digital payments.
 
-python scripts/seed_database.py                       # synthetic dataset: ~5k customers, ~20k txns, ~33k attempts
-.venv\Scripts\python.exe -m uvicorn app.main:app --port 8000
+Traditional payment recovery systems often rely on fixed retry schedules and rule-based dunning strategies. These approaches do not adequately consider transaction context, customer behavior, failure reasons, or the likelihood of successful recovery.
 
-# 2. Frontend (new terminal)
-cd ../frontend
-npm install
-npm run dev                                           # http://localhost:5173
+RecoveryAI addresses this problem through intelligent failure classification, recovery probability prediction, transaction prioritization, and an AI-powered assistant.
+
+The platform processes payment-failure events, identifies their root causes, estimates recovery probability, calculates expected recovery value, and generates an actionable recovery queue.
+
+**Key objective:** Help merchants focus on the payment failures with the highest potential for successful revenue recovery.
+
+## Application Screenshots
+
+### 1. RecoveryAI Dashboard
+
+![RecoveryAI Dashboard](./recover-ai.png)
+
+### 2. RecoveryAI Sign In
+
+![RecoveryAI Sign In](./recover-ai_sign-in.png)
+
+---
+
+## Key Features
+
+### 1. Payment Failure Webhook Ingestion
+- Accepts payment failure events through REST APIs.
+- Supports HMAC-SHA256 webhook signature verification.
+- Implements idempotency using event IDs.
+- Supports synchronous and asynchronous processing modes.
+
+### 2. Intelligent Root Cause Classification
+
+Classifies payment failures into five categories:
+
+- Payment method issues.
+- Bank and network failures.
+- Fraud-related risks.
+- Customer behavior.
+- System-related failures.
+
+This helps determine the most suitable recovery strategy.
+
+### 3. Recovery Probability Prediction
+
+Uses an interpretable logistic regression model implemented in pure Python.
+
+The prediction considers:
+- Transaction amount.
+- Payment attempt count.
+- Customer tenure.
+- Customer lifetime value.
+- Historical payment behavior.
+- Payment method.
+- Transaction recency.
+
+The model estimates the probability of successfully recovering a failed payment.
+
+### 4. Intelligent Recovery Prioritization
+
+Calculates a weighted recovery score between 0 and 100 using transaction and customer-related signals.
+
+The platform prioritizes high-value recovery opportunities and applies business-rule escalation for cases requiring human review.
+
+### 5. Expected Recovery Value
+
+Estimates the potential revenue recoverable from each failed payment.
+
+Conceptually:
+
+`Expected Recovery Value = Recovery Probability × Transaction Amount × Root-Cause Uplift`
+
+Transactions are ranked according to their expected recovery value.
+
+### 6. Smart Recovery Action Workflow
+- Generates recommended retry strategies.
+- Selects recovery actions based on failure categories.
+- Supports human approval before execution.
+- Simulates recovery execution using a retry success model.
+
+### 7. Analytics and Counterfactual Comparison
+
+Provides insights into:
+- Revenue at risk.
+- Potentially recoverable revenue.
+- Recovery trends.
+- Payment method performance.
+- Failure category distribution.
+- Baseline versus AI-assisted recovery performance.
+
+The seeded demonstration reports approximately 53% recovery versus 18% for its rule-based baseline. These are demo results, not independently validated production outcomes.
+
+### 8. AI-Powered Assistant
+
+Includes a tool-calling AI assistant that can answer questions using application data.
+
+Supported capabilities include:
+- Revenue summaries.
+- Top recovery opportunities.
+- Customer analysis.
+- Payment failure breakdowns.
+- Payment method analysis.
+
+Supported providers:
+- OpenAI.
+- Groq.
+- Offline Mock Provider.
+
+The offline provider allows the application to demonstrate assistant functionality without an external LLM API key.
+
+---
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React 18, Vite, Tailwind CSS |
+| Charts | Recharts |
+| Backend | Python, FastAPI |
+| API Validation | Pydantic v2 |
+| ORM | SQLAlchemy 2 |
+| Database | SQLite, PostgreSQL |
+| Machine Learning | Pure-Python Logistic Regression |
+| AI Integration | OpenAI, Groq, Mock Provider |
+| Authentication | JWT |
+| Security | HMAC-SHA256 |
+| Deployment | GitHub Pages, Render |
+| Containerization | Docker, Docker Compose |
+| Version Control | Git, GitHub |
+
+---
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    A[Merchant / Payment Gateway] --> B[Payment Failure Webhook]
+    B --> C[FastAPI Backend]
+    C --> D[Signature Verification]
+    D --> E[Idempotency and Validation]
+    E --> F[Root Cause Classification]
+    F --> G[Recovery Probability Model]
+    G --> H[Recovery Scoring Engine]
+    H --> I[Expected Recovery Value]
+    I --> J[Prioritized Recovery Queue]
+    J --> K[Human Approval]
+    K --> L[Simulated Recovery Execution]
+    C --> M[(SQLite / PostgreSQL)]
+    M --> N[Analytics and Reporting]
+    M --> O[AI Tool-Calling Assistant]
+    N --> P[React Dashboard]
+    O --> P
+    L --> P
 ```
 
-Login: **merchant@recovery.ai / demo1234**
+### Application Flow
 
-### With Docker
+1. A payment gateway generates a failed-payment event.
+2. The backend receives the webhook.
+3. The webhook signature and event ID are validated.
+4. The failure is classified into a root-cause category.
+5. The ML model estimates recovery probability.
+6. The scoring engine calculates recovery priority.
+7. Expected recovery value is calculated.
+8. Recovery opportunities are displayed in the dashboard.
+9. A merchant reviews and approves recommended actions.
+10. Recovery execution is simulated and results are reflected in analytics.
+
+---
+
+## Project Structure
+
+```text
+recovery-ai/
+│
+├── .github/
+│   └── workflows/
+│       └── deploy-pages.yml
+│
+├── backend/
+│   ├── app/
+│   │   ├── main.py
+│   │   ├── api/
+│   │   ├── core/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   └── ...
+│   │
+│   ├── scripts/
+│   │   ├── seed_database.py
+│   │   ├── run_demo.py
+│   │   └── simulate_webhooks.py
+│   │
+│   ├── tests/
+│   ├── requirements.txt
+│   └── .env.example
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── vite.config.js
+│
+├── docs/
+│   ├── demo.md
+│   └── ...
+│
+├── recover-ai.png
+├── recover-ai_sign-in.png
+├── docker-compose.yml
+├── render.yaml
+└── README.md
+```
+
+Note: This is a representative project structure. Refer to the repository for the complete current file structure.
+
+---
+
+## Getting Started
+
+Follow these instructions to run RecoveryAI locally.
+
+### Prerequisites
+
+Install the following:
+
+- Python 3.11 or later.
+- Node.js and npm.
+- Git.
+- VS Code (recommended).
+
+Docker is optional.
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/pankaj425/recovery-ai.git
+```
+
+Navigate into the project:
+
+```bash
+cd recovery-ai
+```
+
+### 2. Backend Setup
+
+Navigate to the backend directory:
+
+```bash
+cd backend
+```
+
+Create a Python virtual environment:
+
+**Windows PowerShell:**
+
+```powershell
+python -m venv .venv
+```
+
+Activate it:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS:**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+Install dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create the environment file:
+
+**Windows:**
+
+```powershell
+Copy-Item .env.example .env
+```
+
+**Linux / macOS:**
+
+```bash
+cp .env.example .env
+```
+
+Initialize the demo database:
+
+```bash
+python scripts/seed_database.py
+```
+
+Start the FastAPI server:
+
+```bash
+python -m uvicorn app.main:app --reload --port 8000
+```
+
+Backend API:
+
+`http://localhost:8000`
+
+Interactive API documentation:
+
+`http://localhost:8000/docs`
+
+### 3. Frontend Setup
+
+Open a new terminal.
+
+Navigate to the frontend directory:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the Vite development server:
+
+```bash
+npm run dev
+```
+
+Frontend:
+
+`http://localhost:5173`
+
+### 4. Demo Login
+
+Use the seeded demo credentials:
+
+| Field | Value |
+|---|---|
+| Email | merchant@recovery.ai |
+| Password | demo1234 |
+
+---
+
+## Run with Docker
+
+Docker Compose provides an alternative setup using PostgreSQL, the backend API, and the frontend.
+
+From the project root:
 
 ```bash
 docker compose up --build
-# dashboard: http://localhost:8080 · API docs: http://localhost:8000/docs
 ```
 
-Then seed once inside the container:
+Application endpoints:
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:8080 |
+| Backend API | http://localhost:8000 |
+| API Documentation | http://localhost:8000/docs |
+
+Seed the database:
+
 ```bash
 docker compose exec api python scripts/seed_database.py
 ```
 
-## Live deployment (GitHub Pages + Render)
+---
 
-The React dashboard is published to GitHub Pages and the FastAPI backend runs as a
-Docker web service on Render. `render.yaml` and
-`.github/workflows/deploy-pages.yml` contain the full configuration.
+## API Capabilities
 
-1. **Backend:** in Render, create a new *Blueprint* from this repository. It reads
-   `render.yaml`, generates `SECRET_KEY` / `WEBHOOK_SECRET`, allows the Pages
-   origin via `CORS_ORIGINS`, and reseeds an empty demo database on first boot.
-   Wait until `GET /api/v1/health` returns `{"status":"ok"}`.
-2. **Frontend:** in this GitHub repo go to **Settings → Secrets and variables →
-   Actions → Variables** and add `VITE_API_URL` =
-   `https://<your-render-service>.onrender.com/api/v1`.
-3. **Pages:** go to **Settings → Pages → Build and deployment → Source** and
-   choose **GitHub Actions**.
-4. Push to `main` (or re-run the *Deploy frontend to GitHub Pages* workflow).
-   The site will be live at `https://pankaj425.github.io/recovery-ai/`.
+The backend provides API functionality for:
 
-Login with **merchant@recovery.ai / demo1234**. All recovery actions are
-simulated. To replay the webhook demo against the hosted API, pass the Render
-webhook secret:
+| Feature | Description |
+|---|---|
+| Authentication | Merchant authentication and JWT-based access |
+| Webhooks | Payment failure event ingestion |
+| Customers | Customer information and history |
+| Transactions | Payment and failure information |
+| Recovery | Recovery opportunities and prioritization |
+| Analytics | Revenue and recovery metrics |
+| AI Assistant | Tool-based natural-language interaction |
+| Health | Backend health monitoring |
 
-```bash
-python scripts/simulate_webhooks.py --url https://<your-render-service>.onrender.com --count 25 --secret <WEBHOOK_SECRET>
+The interactive Swagger documentation provides the actual available endpoints and request schemas:
+
+`http://localhost:8000/docs`
+
+---
+
+## Machine Learning Approach
+
+RecoveryAI uses an interpretable logistic regression model to estimate the probability of recovering failed payments.
+
+### Input Features
+
+- Transaction amount.
+- Number of previous payment attempts.
+- Customer tenure.
+- Customer lifetime value.
+- Historical success behavior.
+- Payment method.
+- Time since the failure.
+
+### Prediction Process
+
+```text
+Payment Failure
+      |
+      v
+Feature Extraction
+      |
+      v
+Feature Processing
+      |
+      v
+Logistic Regression
+      |
+      v
+Recovery Probability
+      |
+      v
+Recovery Prioritization
 ```
 
-> Free-tier services sleep when idle, so the first request after inactivity can
-> take ~30–60 seconds while the backend (and, after a restart, its demo data)
-> warms up.
+The implementation uses pure Python and avoids dependencies on NumPy and scikit-learn for the logistic regression model.
 
-## What's inside
+---
 
-- **Webhook ingestion** — `POST /api/v1/webhook/payment-failed`, HMAC-SHA256
-  signature verification, idempotent on `event_id`, async queue mode (`?sync=false`).
-- **Root cause classification** — failure code + reason → one of 5 causes
-  (payment method issue / bank-network / fraud-risk / customer behavior / system).
-- **Recovery probability** — interpretable logistic model over amount band,
-  attempt count, customer tenure/LTV/history, method, recency; versioned artifact
-  with audit trail per decision.
-- **Deterministic scoring** — weighted 0–100 score (value, frequency, LTV,
-  historical success, probability, recency) with business-rule escalation
-  (e.g. ₹50k+ fraud-flag on a loyal customer → CRITICAL for human review).
-- **Expected recovery value** — probability × amount × root-cause uplift;
-  pipeline sorted by rupees you can actually win back.
-- **Action workflow** — recommended retry policy per cause; human approval gate
-  before execution; executions simulated against the retry engine's success model.
-- **Analytics & counterfactual** — live KPIs, trends, method/failure analytics and
-  a baseline-vs-AI comparison proving the improvement multiple (~2.9×).
-- **AI assistant** — natural-language questions answered from real database tools
-  (revenue summary, top opportunities, customer analysis, failure breakdown,
-  payment methods); works fully offline with the mock provider.
+## AI Assistant Architecture
 
-## Demo script (5 minutes)
+The AI assistant uses a tool-calling architecture to retrieve information from application services.
 
-1. Login → Overview: revenue at risk, recoverable value, trends.
-2. Revenue Recovery: pipeline sorted by expected ₹ — open the CRITICAL row
-   (Rahul Sharma, ₹50k, fraud false-positive): see score breakdown, approve +
-   execute manual review.
-3. Simulate live failures:
-   `backend/scripts/simulate_webhooks.py --url http://localhost:8000 --count 25`
-   → refresh Overview, watch numbers move.
-4. AI Assistant: "How much revenue can we potentially recover?" then
-   "Show me all failed transactions for cus_amit01".
-5. Analytics: baseline vs RecoveryAI bars — the money slide.
+Instead of relying entirely on generated text, the assistant can invoke application tools to obtain relevant business data.
 
-Full walkthrough: [`docs/demo.md`](docs/demo.md)
+Example questions:
 
-## Documentation
+- How much revenue can we potentially recover?
+- Show me the top recovery opportunities.
+- What are the most common payment failure reasons?
+- Show failed transactions for a specific customer.
+- Which payment method has the highest failure rate?
 
-- [Architecture](docs/architecture.md)
-- [API reference](docs/api.md)
-- [AI agent design](docs/ai-agent.md)
-- [Demo playbook](docs/demo.md)
+The assistant supports configurable AI providers and an offline Mock Provider.
+
+---
 
 ## Testing
 
+Run backend tests from the backend directory:
+
 ```bash
-cd backend && .venv\Scripts\python.exe -m pytest tests -q   # 33 tests
+python -m pytest tests -q
 ```
 
-Covers webhook idempotency/signature/validation, scoring bands, root-cause
-classification, retry policies, ML determinism/bounds, agent tools & chat,
-analytics aggregation, auth gating, error envelopes.
+The project includes tests covering:
 
-## Configuration
+- Webhook validation and idempotency.
+- Signature verification.
+- Recovery scoring.
+- Root-cause classification.
+- Retry policies.
+- ML model determinism and prediction bounds.
+- AI assistant tools and chat.
+- Analytics aggregation.
+- Authentication and authorization.
+- Error handling.
 
-All settings are environment-driven (see `backend/.env.example`):
-`DATABASE_URL`, `SECRET_KEY`, `WEBHOOK_SECRET`,
-`ALLOW_UNSIGNED_WEBHOOKS`, `LLM_PROVIDER` (`mock|openai|groq`),
-`OPENAI_API_KEY` / `GROQ_API_KEY`.
+The existing project test suite contains 33 tests.
 
-> Demo build: all recovery actions are **simulated** — no real emails, SMS, or gateway calls.
+---
+
+## Live Deployment
+
+RecoveryAI supports a deployment architecture using GitHub Pages for the React frontend and Render for the FastAPI backend.
+
+### Frontend — GitHub Pages
+
+1. Open the repository Settings.
+2. Navigate to Secrets and variables → Actions → Variables.
+3. Add the following repository variable:
+
+```text
+VITE_API_URL=https://<your-render-service>.onrender.com/api/v1
+```
+
+4. Navigate to Settings → Pages.
+5. Select GitHub Actions as the deployment source.
+6. Push changes to the main branch or manually rerun the deployment workflow.
+
+Live frontend:
+
+https://pankaj425.github.io/recovery-ai/
+
+### Backend — Render
+
+1. Open Render.
+2. Create a new Blueprint.
+3. Connect the RecoveryAI GitHub repository.
+4. Allow Render to configure services using `render.yaml`.
+5. Verify that the backend health endpoint returns:
+
+```json
+{
+  "status": "ok"
+}
+```
+
+Configure the required environment variables and production secrets through Render.
+
+**Important:** Keep API keys, database credentials, JWT secrets, and webhook signing secrets out of GitHub.
+
+Free-tier services may sleep when idle, so the first request can take additional time while the backend starts.
+
+---
+
+## Demo Walkthrough
+
+A suggested five-minute demonstration:
+
+| Step | Demonstration |
+|---|---|
+| 1 | Login and explore the dashboard |
+| 2 | Review revenue at risk and recoverable value |
+| 3 | Open the highest-priority recovery opportunity |
+| 4 | Examine the recovery score breakdown |
+| 5 | Approve and execute a simulated recovery action |
+| 6 | Simulate new payment failures through webhooks |
+| 7 | Ask the AI assistant questions about revenue |
+| 8 | Compare baseline and AI-assisted recovery analytics |
+
+Detailed walkthrough: [docs/demo.md](docs/demo.md)
+
+---
+
+## Security and Reliability
+
+The project includes:
+
+- JWT-based authentication.
+- HMAC-SHA256 webhook signature verification.
+- Idempotent webhook processing.
+- Environment-driven configuration.
+- Input validation using Pydantic.
+- Human approval before recovery execution.
+- Database-backed application functionality.
+
+All recovery actions in the demonstration are simulated. The project does not initiate real payment gateway transactions, emails, or SMS messages.
+
+---
+
+## Future Enhancements
+
+Potential future development directions:
+
+- Integration with real payment gateways.
+- Advanced ML model evaluation and retraining.
+- Real-time recovery notifications.
+- Automated retry optimization.
+- Multi-merchant analytics.
+- Advanced fraud detection.
+- Improved explainability and model monitoring.
+- Role-based access control.
+- Production-grade observability.
+- Event-driven processing at scale.
+
+---
+
+## Author
+
+**Pankaj Maddheshiya**
+
+B.Tech Computer Science and Engineering
+
+Galgotias University
+
+<p>
+  <a href="https://github.com/pankaj425">GitHub</a> •
+  <a href="https://www.linkedin.com/in/pankaj-maddheshiya/">LinkedIn</a>
+</p>
+
+---
+
+## Acknowledgements
+
+Built as an AI-powered revenue recovery intelligence project to explore the intersection of backend engineering, machine learning, financial technology, and intelligent automation.
+
+---
+
+<p align="center">
+  <strong>RecoveryAI — Recover More. Decide Smarter.</strong>
+</p>
